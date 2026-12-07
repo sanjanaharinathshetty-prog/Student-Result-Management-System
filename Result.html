@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+<title>Student Result</title>
+<style>
+body {
+font-family: Arial;
+background-color: lightyellow;
+text-align: center;
+}
+.container {
+background-color: white;
+width: 400px;
+margin: 50px auto;
+padding: 20px;
+border-radius: 10px;
+}
+h2 {
+color: darkblue;
+}
+p {
+font-size: 18px;
+}
+button {
+background-color: blue;
+color: white;
+padding: 10px 20px;
+border: none;
+cursor: pointer;
+}
+</style>
+</head>
+<body>
+<div class="container">
+<h2>Student Result</h2>
+<div id="result"></div>
+<button onclick="window.location.href='index.html'">
+Back to Home
+</button>
+</div>
+
+<script>
+let student = JSON.parse(localStorage.getItem("student"));
+if (student == null) {
+document.getElementById("result").innerHTML =
+"No student details found.";
+}
+else {
+let total = student.m1 + student.m2 + student.m3;
+let percentage = total / 3;
+let grade;
+let status;
+if (student.m1 >= 35 &&
+student.m2 >= 35 &&
+student.m3 >= 35) {
+status = "Pass";
+if (percentage >= 90)
+grade = "A+";
+else if (percentage >= 75)
+grade = "A";
+else if (percentage >= 60)
+grade = "B";
+else if (percentage >= 50)
+grade = "C";
+else
+grade = "D";
+}
+else {
+status = "Fail";
+grade = "F";
+}
+document.getElementById("result").innerHTML =
+"<p><b>Name:</b> " + student.name + "</p>" +
+
+"<p><b>Roll Number:</b> " + student.roll + "</p>" +
+"<hr>" +
+"<p><b>Subject 1:</b> " + student.m1 + "</p>" +
+"<p><b>Subject 2:</b> " + student.m2 + "</p>" +
+"<p><b>Subject 3:</b> " + student.m3 + "</p>" +
+"<hr>" +
+"<p><b>Total Marks:</b> " + total + " / 300</p>" +
+"<p><b>Percentage:</b> " +
+percentage.toFixed(2) + "%</p>" +
+"<p><b>Grade:</b> " + grade + "</p>" +
+"<p><b>Status:</b> " + status + "</p>";
+}
+</script>
+</body>
+</html>
